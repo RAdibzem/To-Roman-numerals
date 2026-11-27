@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="To Roman numerals/To Roman numerals.vcxproj" />
+  <Project Path="To Roman numerals/To Roman numerals.vcxproj" Id="4f326179-2a85-4c6d-9ef6-4026bd17937c" />
 </Solution>
