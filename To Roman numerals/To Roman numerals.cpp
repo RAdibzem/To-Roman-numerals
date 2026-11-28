@@ -1,5 +1,5 @@
 ﻿#include <iostream>
-
+#include <windows.h>
 using namespace std;
 
 // оголошує функцію, яка приймає ціле число num і повертає рядок
@@ -60,6 +60,8 @@ int ToArabic(const string& s)
 
 int main()
 {
+    SetConsoleOutputCP(1251);
+    SetConsoleCP(1251);
     int number;
     cout << "Введіть число від 1 до 3999\n";
     cin >> number;
