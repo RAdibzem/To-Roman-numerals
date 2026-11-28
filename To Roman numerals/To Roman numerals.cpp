@@ -63,13 +63,16 @@ int main()
     int number;
     cout << "Введіть число від 1 до 3999\n";
     cin >> number;
-    if (number < 4000)
+    if (number > 0 and number < 4000)
     {
         cout << ToRoman(number);
         cout << "\nПереводимо назад в арабське число\n";
         cout << ToArabic(ToRoman(number));
     }
-
+    if (number < 0)
+    {
+        cout << "Введено менше 0, введіть число від 1 до 3999\n";
+    }
     if (number > 3999)
     {
         cout << "Введено більше 3999, введіть число від 1 до 3999\n";
