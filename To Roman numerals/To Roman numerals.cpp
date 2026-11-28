@@ -24,6 +24,39 @@ string ToRoman(int num)
     return "";//коли число зменшується до 0 повертає порожній рядок
 }
 
+//приймає рядок і повертає ціле число
+int ToArabic(const string& s) 
+{
+    //створює змінні
+    int total = 0;
+    int previous = 0;
+
+    //Цикл від останього числа до першого
+    for (int i = s.length() - 1; i >= 0; i--) {
+        int present = 0;
+        //Римська літера в арабське число
+        switch (s[i])
+        {
+        case 'I': present = 1; break;
+        case 'V': present = 5; break;
+        case 'X': present = 10; break;
+        case 'L': present = 50; break;
+        case 'C': present = 100; break;
+        case 'D': present = 500; break;
+        case 'M': present = 1000; break;
+        }
+
+        //якщо теперішня цифра менша за попередню віднімається від суми, інакше — додається
+        if (present < previous) total -= present;
+        else total += present;
+
+        //запам'ятовує теперішню цифру як попередню
+        previous = present;
+    }
+    return total;
+}
+
+
 
 int main()
 {
@@ -31,5 +64,7 @@ int main()
     cout << "Введіть число від 1 до 3999\n";
     cin >> number;
     cout << ToRoman(number);
+    cout << "\nПереводимо назад в арабське число\n";
+    cout << ToArabic(ToRoman(number));
 
 }
